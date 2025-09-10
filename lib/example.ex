@@ -84,10 +84,10 @@ defmodule Example do
     # {name, membership} = user3;
     # IO.puts("#{name} has #{membership} membership status")
 
-    gold_membership = %Membership{type: :gold, price: 25}
-    silver_membership = %Membership{type: :silver, price: 20}
-    bronze_membership = %Membership{type: :bronze, price: 15}
-    none_membership = %Membership{type: :none, price: 0}
+    # gold_membership = %Membership{type: :gold, price: 25}
+    # silver_membership = %Membership{type: :silver, price: 20}
+    # bronze_membership = %Membership{type: :bronze, price: 15}
+    # none_membership = %Membership{type: :none, price: 0}
 
     # ?Map
     # memberships = %{
@@ -115,15 +115,47 @@ defmodule Example do
     #   IO.puts("#{name} has #{membership} membership status, paying #{prices[membership]}")
     # end)
 
-    users = [
-      %User{name: "Master", membership: gold_membership},
-      %User{name: "Brian", membership: silver_membership},
-      %User{name: "Kelly", membership: bronze_membership},
-      %User{name: "Null", membership: none_membership}
-    ]
+    # users = [
+    #   %User{name: "Master", membership: gold_membership},
+    #   %User{name: "Brian", membership: silver_membership},
+    #   %User{name: "Kelly", membership: bronze_membership},
+    #   %User{name: "Null", membership: none_membership}
+    # ]
 
-    Enum.each(users, fn %User{name: name, membership: membership} ->
-      IO.puts("#{name} has #{membership.type} membership status, paying #{membership.price}")
-    end)
+    # Enum.each(users, fn %User{name: name, membership: membership} ->
+    #   IO.puts("#{name} has #{membership.type} membership status, paying #{membership.price}")
+    # end)
+
+    correct = :rand.uniform(11) - 1
+    guess = IO.gets("Guess a number between 0 and 10: ") |> String.trim() |> Integer.parse()
+    IO.inspect(guess)
+
+    # Underscore ignores the second parameter
+
+    case guess do
+      {result, _} ->
+        IO.puts("Parse successful #{result}")
+
+        if elem(guess,0) == correct do
+          IO.puts("You win")
+        else
+          IO.puts("You guessed, #{elem(guess,0)} the correct was #{correct} ")
+        end
+
+      :error ->
+        IO.puts("Something went wrong")
+    end
+
+    # case guess do
+    #   {result, ""} -> IO.puts("Parse successful #{result}")
+    #   {result, other} -> IO.puts("Parse partially successful #{result} and #{other}")
+    #   :error -> IO.puts("Something went wrong")
+    # end
+
+    # if guess == correct do
+    #   IO.puts("You win")
+    # else
+    #      IO.puts("You guessed, #{guess} the correct was #{correct} ")
+    # end
   end
 end
