@@ -19,6 +19,43 @@ defmodule Example do
     Supervisor.start_link([], strategy: :one_for_one)
   end
 
+  @spec my_sum(number(), number()) :: number()
+  def my_sum(num1, num2) do
+    num1 + num2
+  end
+
+  def greet_name(name) do
+    IO.puts("Hello, this is my function #{name}")
+  end
+
+  def numbers_list(numbers) do
+    Enum.map(numbers, fn n -> n * 2 end)
+  end
+
+  def create_person(name, age) do
+    %{name: name, age: age}
+  end
+
+  def sum_and_average(numbers) do
+    sum = Enum.sum(numbers)
+    avg = sum / Enum.count(numbers)
+    {sum, avg}
+  end
+
+  def print_numbers(numbers) do
+    numbers |> Enum.join(" ") |> IO.puts()
+  end
+
+  def get_numbers_from_user() do
+    IO.puts("Enter numbers separated by spaces: ")
+    user_input = IO.gets("") |> String.trim()
+    String.split(user_input, " ") |> Enum.map(&String.to_integer/1)
+  end
+
+    def print_person(%{name: name, age: age}) do
+    IO.puts("Name: #{name}, Age: #{age}")
+  end
+
   def main do
     # name = "Brian"
     # status = Enum.random([:gold, :silver, :bronze, :"not a member"])
@@ -126,25 +163,25 @@ defmodule Example do
     #   IO.puts("#{name} has #{membership.type} membership status, paying #{membership.price}")
     # end)
 
-    correct = :rand.uniform(11) - 1
-    guess = IO.gets("Guess a number between 0 and 10: ") |> String.trim() |> Integer.parse()
-    IO.inspect(guess)
+    # correct = :rand.uniform(11) - 1
+    # guess = IO.gets("Guess a number between 0 and 10: ") |> String.trim() |> Integer.parse()
+    # IO.inspect(guess)
 
     # Underscore ignores the second parameter
 
-    case guess do
-      {result, _} ->
-        IO.puts("Parse successful #{result}")
+    # case guess do
+    #   {result, _} ->
+    #     IO.puts("Parse successful #{result}")
 
-        if elem(guess,0) == correct do
-          IO.puts("You win")
-        else
-          IO.puts("You guessed, #{elem(guess,0)} the correct was #{correct} ")
-        end
+    #     if elem(guess,0) == correct do
+    #       IO.puts("You win")
+    #     else
+    #       IO.puts("You guessed, #{elem(guess,0)} the correct was #{correct} ")
+    #     end
 
-      :error ->
-        IO.puts("Something went wrong")
-    end
+    #   :error ->
+    #     IO.puts("Something went wrong")
+    # end
 
     # case guess do
     #   {result, ""} -> IO.puts("Parse successful #{result}")
@@ -157,5 +194,28 @@ defmodule Example do
     # else
     #      IO.puts("You guessed, #{guess} the correct was #{correct} ")
     # end
+
+    # ! List Comprehensions
+
+    # grades = [25, 50, 70, 100]
+
+    # new = for n <- grades, do: n + 5
+    # IO.inspect(new)
+
+    # new = new ++ [125]
+    # new = new ++ [150, 175]
+    # final = [5 | new]
+    # IO.inspect(final)
+
+    # even = for n <- final, rem(n, 2) == 0, do: n
+    # IO.inspect(even)
+
+    numbers = get_numbers_from_user()
+    IO.inspect(sum_and_average(numbers))
+    {sum, avg} = sum_and_average(numbers)
+    IO.puts("The sum is #{sum} the average is #{avg}")
+
+
+    print_person(%{name: "admin", age: 11})
   end
 end
